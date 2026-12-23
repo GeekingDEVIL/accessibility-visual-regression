@@ -1,1 +1,173 @@
 # accessibility-visual-regression
+
+[![CI](https://github.com/GeekingDEVIL/accessibility-visual-regression/actions/workflows/ci.yml/badge.svg)](https://github.com/GeekingDEVIL/accessibility-visual-regression/actions/workflows/ci.yml)
+[![Report](https://img.shields.io/badge/report-GitHub%20Pages-2ea44f)](https://geekingdevil.github.io/accessibility-visual-regression/)
+[![WCAG 2.1 AA](https://img.shields.io/badge/WCAG-2.1%20AA%20%2B%202.2%20AA-1d4ed8)](docs/wcag-coverage.md)
+[![Playwright 1.63](https://img.shields.io/badge/Playwright-1.63-45ba4b?logo=playwright&logoColor=white)](playwright.config.ts)
+[![axe-core 4.14](https://img.shields.io/badge/axe--core-4.14-6c3bd6)](tests/a11y/axe.spec.ts)
+[![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-3178c6?logo=typescript&logoColor=white)](tsconfig.json)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
+Accessibility and visual regression testing for a merchant dashboard, built so that a green run means
+something: every check is paired with a **broken twin** of the page that must fail it, and the pixel
+comparison has a **negative control** that must reject a one-token CSS change. If a scanner upgrade, a
+dropped tag or a loosened threshold ever silences a check, the suite goes red.
+
+The fixture is a four-page "Ledgerly" dashboard (sign in, balances, new payout, settings) that mirrors the
+wallet model of [fintech-payments-sandbox](https://github.com/GeekingDEVIL/fintech-payments-sandbox). It
+is served by a 50-line static server, so the whole suite runs offline in about 15 seconds.
+
+## What is tested
+
+| Area                     | How                                                                                                                                                                                                                                                                                      | Tests                              |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------- |
+| **Automated WCAG rules** | axe-core on every page with `wcag2a wcag2aa wcag21a wcag21aa wcag22aa best-practice`; clean pages must have zero violations, broken twins must report their planted defects by rule id                                                                                                   | `tests/a11y/axe.spec.ts`           |
+| **Keyboard**             | skip link appears on first Tab and moves focus to `main`; tab order equals visual order; every tab stop on every page has a visible focus indicator; the dialog opens with focus inside, keeps Tab away from the page behind it, closes on Escape and returns focus                      | `tests/a11y/keyboard.spec.ts`      |
+| **Names, roles, states** | ARIA snapshots of the navigation and the payouts table; chart with name, description and a table twin; labels, hints and errors associated by `aria-describedby`, with the error joining the description only while shown; switches expose `aria-checked`; live regions announce results | `tests/a11y/semantics.spec.ts`     |
+| **Motion, reflow, size** | ticker has a pause control that really pauses it and stops under `prefers-reduced-motion`; no horizontal scrolling at 320 px; 200 % text zoom; 1.4.12 text-spacing overrides clip nothing; every control ≥ 24 px, buttons ≥ 44 px                                                        | `tests/a11y/motion-reflow.spec.ts` |
+| **Visual regression**    | full-page baselines of all four pages plus five component states (focus ring, invalid form, open dialog, switches, skip link), each in four projects: desktop, Pixel 7, dark scheme, forced colours; a negative control proves a changed `border-radius` is rejected                     | `tests/visual/pages.spec.ts`       |
+
+| Project                                                          |   Tests |
+| ---------------------------------------------------------------- | ------: |
+| a11y                                                             |      37 |
+| visual-desktop, visual-mobile, visual-dark, visual-forced-colors | 10 each |
+| **Total**                                                        |  **77** |
+
+Every planted defect in `site/broken/` is labelled with the success criterion it breaks, in the HTML or in
+`site/broken/css/broken.css`. The full criterion-by-criterion map, including what still needs a person,
+is in [docs/wcag-coverage.md](docs/wcag-coverage.md).
+
+## How it fits together
+
+```mermaid
+flowchart LR
+    subgraph Fixture["site/ (served by tools/serve.mjs)"]
+        direction TB
+        R[index · dashboard · payouts · settings]
+        B[broken/ twins\neach defect labelled with its SC]
+    end
+
+    subgraph PW["Playwright 1.63"]
+        direction TB
+        A11Y[project a11y\naxe-core · keyboard · ARIA snapshots · motion · reflow]
+        VD[visual-desktop 1280×800]
+        VM[visual-mobile Pixel 7]
+        VK[visual-dark]
+        VF[visual-forced-colors]
+    end
+
+    subgraph Out["Outputs"]
+        direction TB
+        J[out/a11y/*.json\none per page]
+        H[playwright-report/\nexpected · actual · diff]
+        S[out/site/index.html\naxe summary → GitHub Pages]
+        J --> S
+        H --> S
+    end
+
+    R --> A11Y & VD & VM & VK & VF
+    B --> A11Y
+    A11Y --> J
+    VD & VM & VK & VF --> H
+
+    subgraph CI["GitHub Actions"]
+        direction TB
+        L[lint · tsc · eslint · prettier · html-validate · hadolint]
+        T[tests in mcr.microsoft.com/playwright:v1.63.0-noble]
+        U[update-baselines\nworkflow_dispatch → commit]
+        L --> T
+    end
+    T --> Out
+```
+
+## Why the baselines are trustworthy
+
+Pixel tests fail for three reasons that have nothing to do with the UI: a different browser build, different
+fonts, and animation timing. Each is closed off:
+
+- **Browser build**: the suite pins `@playwright/test@1.63.0`; CI runs inside `mcr.microsoft.com/playwright:v1.63.0-noble`,
+  the image that ships exactly that Chromium. The Dockerfile uses the same image, and the
+  **Update visual baselines** workflow regenerates screenshots inside it and commits them, so baselines
+  never come from a developer's laptop by accident.
+- **Fonts**: the fixture self-hosts Inter (`site/fonts/inter-latin.woff2`) and declares no other family,
+  and every screenshot waits for `document.fonts.ready`.
+- **Motion**: `animations: "disabled"`, `caret: "hide"`, and the one element that moves (the rate ticker)
+  is masked.
+
+With those closed, the budget can be absolute and small: `maxDiffPixels: 40`. The usual ratio setting was
+tried first and the negative control caught it letting a 6 px border-radius change through on a full-page
+screenshot.
+
+## Running it
+
+```bash
+make install          # npm ci + Chromium
+make test             # all five projects, ~15 s
+make a11y             # accessibility project only
+make visual           # the four visual projects
+make report           # out/site: axe summary + Playwright report (what Pages publishes)
+make lint             # eslint, prettier, tsc, html-validate
+
+make docker-test      # same image as CI
+make docker-update    # regenerate baselines inside that image
+```
+
+The report lists each page, its violations with axe's fix hints and selectors, and links to the Playwright
+report with every screenshot and diff. CI writes the per-project counts and the per-page axe table to the
+job summary.
+
+## What the suite caught while being written
+
+- **Hidden errors were being read out.** The error paragraphs were referenced by `aria-describedby` even
+  while `hidden`, and accessible-description computation includes hidden referenced text, so a screen
+  reader heard "Enter an amount greater than zero" on an untouched field. The script now adds the error id
+  only while the error shows; the test asserts the description before, during and after.
+- **The bold current-page link broke reflow by 2 px.** At 320 px the three-item nav measured 322 px because
+  `aria-current` makes its link semibold. Found by the reflow check, fixed by letting the list wrap.
+- **"Click On" would not have worked.** axe flagged `label-content-name-mismatch` as needs-review on the
+  switches: their visible text (On/Off) was not part of their accessible name, which breaks voice control
+  (2.5.3). The name now includes it.
+- **The pause button wrapped onto two lines** inside the ticker's flex row. Seen in the first desktop baseline.
+- **The pixel budget was too loose.** See above; the negative control is in the suite for exactly this.
+- **Radios were 20 px.** The 24 × 24 check (2.5.8) failed on them; they are 24 px now, inside a 44 px row.
+
+## Design decisions
+
+- **Every check has a page that must fail it.** The `broken/` twins turn the suite from "we ran axe" into
+  "we know axe would tell us". The expectation per twin is a list of rule ids with a comment naming the
+  defect, so a future axe release that renames a rule is a visible, reviewable change.
+- **Hand-written tests for what axe cannot see.** Automated rules cover a third of WCAG at best: they do
+  not know whether Tab reaches the row actions, whether focus escapes a modal, whether the ticker's pause
+  button pauses anything, or whether the page scrolls sideways at 320 px. Those are Playwright tests with
+  real keyboard events and computed styles, not DOM inspection.
+- **ARIA snapshots over role queries** for structure: one assertion shows the whole subtree a screen
+  reader walks, and a regression shows as a readable diff.
+- **One browser, four projects**, not three browsers. Dark scheme, forced colours and a phone viewport
+  find more real regressions in a token-based UI than WebKit does, and keep the run under 20 seconds.
+  Adding Firefox or WebKit is one `projects` entry and a baseline run.
+- **Baselines in git, generated in the CI image.** Baselines next to the tests make a UI change a reviewable
+  diff. Generating them in the pinned image removes the "works on my machine" class of failure.
+- **Negative controls for the comparator too.** A visual suite can be silently neutered by a growing mask
+  or a loosened threshold; the control test makes that a failing build.
+- **The fixture is accessible on purpose, not by accident.** It follows the same rules the tests enforce:
+  44 px targets, 16 px fields, labels above fields, one focus style, reduced-motion support, reflow to 320 px.
+  It is also the reference implementation for anyone fixing a real page that fails the same test.
+
+## Layout
+
+```text
+site/                 fixture: four pages, tokens in css/app.css, progressive enhancement in js/app.js
+site/broken/          twins with labelled defects, broken.css undoes the accessibility work
+tests/fixtures.ts     PAGES, axe runner (JSON per page), focus-indicator and tab-stop helpers
+tests/a11y/           axe · keyboard · semantics · motion-reflow (37 tests)
+tests/visual/         page and component baselines, negative control; __snapshots__/ per project
+tools/serve.mjs       static server used by Playwright's webServer
+tools/a11y-report.mjs out/site/index.html from out/a11y/*.json + the Playwright report
+tools/ci-summary.mjs  Markdown for the GitHub job summary
+.github/workflows/    ci.yml (lint → tests in the Playwright image → Pages), update-baselines.yml
+docs/                 WCAG coverage map, runbook
+```
+
+## License
+
+MIT.
