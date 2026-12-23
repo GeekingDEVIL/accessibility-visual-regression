@@ -1,0 +1,2 @@
+ignored:
+  - DL3016 # npm packages are pinned in package-lock.json
