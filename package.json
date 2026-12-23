@@ -1,0 +1,36 @@
+{
+  "name": "accessibility-visual-regression",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WCAG 2.1 AA accessibility checks and pixel-level visual regression for a merchant dashboard, with Playwright and axe-core",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "serve": "node tools/serve.mjs",
+    "test": "playwright test",
+    "test:a11y": "playwright test --project=a11y",
+    "test:visual": "playwright test --project='visual-*'",
+    "test:update": "playwright test --project='visual-*' --update-snapshots",
+    "report": "node tools/a11y-report.mjs",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . && prettier --check . && html-validate 'site/*.html'",
+    "format": "prettier --write .",
+    "check": "npm run typecheck && npm run lint"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.63.0",
+    "@types/node": "26.6.12",
+    "eslint": "10.17.0",
+    "eslint-config-prettier": "10.2.0",
+    "html-validate": "11.30.0",
+    "playwright-core": "^1.63.0",
+    "prettier": "3.10.3",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.77.0"
+  }
+}
