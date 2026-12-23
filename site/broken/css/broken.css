@@ -1,0 +1,71 @@
+/* The same look as the real site, with the accessibility work undone. Each departure is marked. */
+@import url("../../css/app.css");
+
+/* 2.4.7 Focus visible: outline removed "because it looks ugly". */
+*:focus,
+*:focus-visible {
+  outline: none !important;
+}
+
+/* 1.4.3 Contrast: muted text and the primary button lightened past 4.5:1. */
+:root {
+  --muted: #9aa3ad; /* 2.6:1 on white */
+  --primary: #7aa2ff; /* 2.3:1 with white text */
+}
+
+/* 2.2.2 Pause, stop, hide and 2.3.3 Animation from interactions: the ticker ignores reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  .ticker .track {
+    animation: ticker 20s linear infinite;
+  }
+}
+
+/* 1.4.10 Reflow: fixed-width table forces horizontal scrolling at 320 px. */
+@media (max-width: 40rem) {
+  table {
+    min-width: 720px;
+  }
+  table thead {
+    position: static;
+    width: auto;
+    height: auto;
+    clip: auto;
+  }
+  table tr {
+    display: table-row;
+  }
+  table td {
+    display: table-cell;
+  }
+  table td::before {
+    content: none;
+  }
+}
+
+/* 2.5.5 / 2.5.8 Target size: tiny icon-style controls. */
+.tiny {
+  min-height: 0;
+  min-width: 0;
+  padding: 0 4px;
+  font-size: 12px;
+  line-height: 18px;
+  height: 18px;
+}
+
+/* 1.4.1 Use of colour: errors shown by colour alone. */
+.error-color-only {
+  border-color: var(--danger);
+  border-width: 2px;
+}
+
+/* A fake modal with no focus management. */
+.fake-modal[hidden] {
+  display: none;
+}
+.fake-modal {
+  position: fixed;
+  inset: 20% 10%;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+}

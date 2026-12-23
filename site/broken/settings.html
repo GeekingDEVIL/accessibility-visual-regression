@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Settings · Ledgerly (broken)</title>
+    <link rel="stylesheet" href="css/broken.css" />
+  </head>
+  <body>
+    <header class="site">
+      <a class="brand" href="index.html">Ledgerly</a>
+      <nav class="primary">
+        <ul>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="payouts.html">Payouts</a></li>
+          <li><a href="settings.html" aria-current="page">Settings</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main">
+      <h1>Settings</h1>
+      <p class="lede">Notifications and security for your merchant account.</p>
+
+      <h2>Notifications</h2>
+      <div class="toggle-row" aria-labelledby="notifications-title">
+        <span>Email me when a payout completes</span>
+        <div
+          class="switch"
+          role="switch"
+          data-on="true"
+          onclick="
+            this.dataset.on = this.dataset.on !== 'true';
+            this.textContent = this.dataset.on === 'true' ? 'On' : 'Off';
+          "
+        >
+          On
+        </div>
+      </div>
+      <div class="toggle-row">
+        <span>Email me when a deposit arrives</span>
+        <div
+          class="switch"
+          role="switch"
+          data-on="false"
+          onclick="
+            this.dataset.on = this.dataset.on !== 'true';
+            this.textContent = this.dataset.on === 'true' ? 'On' : 'Off';
+          "
+        >
+          Off
+        </div>
+      </div>
+      <div class="toggle-row">
+        <span>Weekly statement</span>
+        <div
+          class="switch"
+          role="switch"
+          data-on="true"
+          tabindex="2"
+          onclick="
+            this.dataset.on = this.dataset.on !== 'true';
+            this.textContent = this.dataset.on === 'true' ? 'On' : 'Off';
+          "
+        >
+          On
+        </div>
+      </div>
+
+      <h2>API keys</h2>
+      <p>Rotating your key signs out every integration that uses it.</p>
+      <div class="actions">
+        <button
+          class="button primary"
+          type="button"
+          id="open-rotate"
+          tabindex="1"
+          onclick="document.getElementById('rotate-dialog').hidden = false"
+        >
+          Rotate API key
+        </button>
+      </div>
+
+      <div class="fake-modal" id="rotate-dialog" hidden aria-labelledby="rotate-heading">
+        <h2>Rotate API key?</h2>
+        <p>
+          Your current key stops working immediately. Paste the new key into every integration before you close this
+          dialog.
+        </p>
+        <div class="actions">
+          <button
+            class="button primary"
+            type="button"
+            id="confirm-rotate"
+            onclick="document.getElementById('rotate-dialog').hidden = true"
+          >
+            Rotate key
+          </button>
+          <button
+            class="button secondary"
+            type="button"
+            id="cancel-rotate"
+            onclick="document.getElementById('rotate-dialog').hidden = true"
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+    </main>
+    <footer class="site">Ledgerly merchant dashboard · demo data only · <a href="index.html">Sign out</a></footer>
+  </body>
+</html>

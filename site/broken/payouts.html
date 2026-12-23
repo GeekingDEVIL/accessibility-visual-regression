@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>New payout · Ledgerly (broken)</title>
+    <link rel="stylesheet" href="css/broken.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site">
+      <a class="brand" href="index.html">Ledgerly</a>
+      <nav class="primary" aria-label="Primary">
+        <ul>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="payouts.html" aria-current="page">Payouts</a></li>
+          <li><a href="settings.html">Settings</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <h1>New payout</h1>
+      <p class="lede">Send funds from a wallet to an external address. Fee 0.5%.</p>
+      <form id="payout" novalidate>
+        <div class="field">
+          <label for="wallet">From wallet</label>
+          <select id="wallet" name="wallet" required>
+            <option value="">Choose a wallet</option>
+            <option value="usdt">USDT · 12,480.50 available</option>
+            <option value="btc">BTC · 0.41820000 available</option>
+            <option value="eur">EUR · 3,220.00 available</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="amount">Amount</label>
+          <span class="hint" id="amount-hint">Net amount the recipient receives. Up to 8 decimals.</span>
+          <input id="amount" name="amount" type="text" inputmode="decimal" autocomplete="off" required />
+          <p class="error" id="amount-error" hidden>Enter an amount greater than zero, for example 25.00.</p>
+        </div>
+        <div>
+          <div style="font-weight: 600">Network</div>
+          <div class="radio">
+            <input type="radio" id="net-trc20" name="network" value="trc20" checked /><label for="net-trc20"
+              >TRC20 (Tron)</label
+            >
+          </div>
+          <div class="radio">
+            <input type="radio" id="net-erc20" name="network" value="erc20" /><label for="net-erc20"
+              >ERC20 (Ethereum)</label
+            >
+          </div>
+          <div class="radio">
+            <input type="radio" id="net-sepa" name="network" value="sepa" /><label for="net-sepa"
+              >SEPA (bank transfer)</label
+            >
+          </div>
+        </div>
+        <div class="field">
+          <label for="address">Destination address</label>
+          <input id="address" name="address" type="text" autocomplete="off" required data-error="address-error" />
+          <p class="error" id="address-error" hidden>Enter a valid address for the chosen network.</p>
+        </div>
+        <div class="actions">
+          <button class="button primary" type="submit">Review payout</button>
+          <button class="button secondary" type="reset">Clear</button>
+        </div>
+        <p class="notice" role="status" id="payout-status"></p>
+      </form>
+    </main>
+    <footer class="site">Ledgerly merchant dashboard · demo data only · <a href="index.html">Sign out</a></footer>
+    <script src="../js/app.js"></script>
+  </body>
+</html>
