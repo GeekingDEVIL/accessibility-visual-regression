@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sign in · Ledgerly</title>
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site">
+      <a class="brand" href="index.html">Ledgerly</a>
+      <nav class="primary" aria-label="Primary">
+        <ul>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="payouts.html">Payouts</a></li>
+          <li><a href="settings.html">Settings</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <h1>Sign in</h1>
+      <p class="lede">Use your merchant account to see balances and payouts.</p>
+      <form id="login" novalidate>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" required data-error="email-error" />
+          <p class="error" id="email-error" hidden>Enter the email address of your merchant account.</p>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <span class="hint" id="password-hint">At least 12 characters.</span>
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            required
+            minlength="12"
+            aria-describedby="password-hint"
+            data-error="password-error"
+          />
+          <p class="error" id="password-error" hidden>Enter a password of at least 12 characters.</p>
+        </div>
+        <div class="actions">
+          <button class="button primary" type="submit">Sign in</button>
+          <a class="button secondary" href="dashboard.html">Continue as demo merchant</a>
+        </div>
+        <p class="notice" role="status" id="login-status"></p>
+      </form>
+    </main>
+    <footer class="site">Ledgerly merchant dashboard · demo data only · <a href="index.html">Sign out</a></footer>
+    <script src="js/app.js"></script>
+  </body>
+</html>

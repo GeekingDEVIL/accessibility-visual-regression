@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Settings · Ledgerly</title>
+    <link rel="stylesheet" href="css/app.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <header class="site">
+      <a class="brand" href="index.html">Ledgerly</a>
+      <nav class="primary" aria-label="Primary">
+        <ul>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="payouts.html">Payouts</a></li>
+          <li><a href="settings.html" aria-current="page">Settings</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <h1>Settings</h1>
+      <p class="lede">Notifications and security for your merchant account.</p>
+
+      <h2 id="notify-heading">Notifications</h2>
+      <div role="group" aria-labelledby="notify-heading">
+        <div class="toggle-row">
+          <span id="t-payouts">Email me when a payout completes</span>
+          <button class="switch" type="button" role="switch" id="sw-1" aria-checked="true" aria-labelledby="t-payouts sw-1">On</button>
+        </div>
+        <div class="toggle-row">
+          <span id="t-deposits">Email me when a deposit arrives</span>
+          <button class="switch" type="button" role="switch" id="sw-2" aria-checked="false" aria-labelledby="t-deposits sw-2">
+            Off
+          </button>
+        </div>
+        <div class="toggle-row">
+          <span id="t-weekly">Weekly statement</span>
+          <button class="switch" type="button" role="switch" id="sw-3" aria-checked="true" aria-labelledby="t-weekly sw-3">On</button>
+        </div>
+      </div>
+
+      <h2>API keys</h2>
+      <p>Rotating your key signs out every integration that uses it.</p>
+      <div class="actions">
+        <button class="button primary" type="button" id="open-rotate">Rotate API key</button>
+      </div>
+      <p class="notice" role="status" id="settings-status"></p>
+
+      <dialog id="rotate-dialog" aria-labelledby="rotate-title" aria-describedby="rotate-desc">
+        <h2 id="rotate-title">Rotate API key?</h2>
+        <p id="rotate-desc">
+          Your current key stops working immediately. Paste the new key into every integration before you close this
+          dialog.
+        </p>
+        <div class="actions">
+          <button class="button primary" type="button" id="confirm-rotate">Rotate key</button>
+          <button class="button secondary" type="button" id="cancel-rotate">Cancel</button>
+        </div>
+      </dialog>
+    </main>
+    <footer class="site">Ledgerly merchant dashboard · demo data only · <a href="index.html">Sign out</a></footer>
+    <script src="js/app.js"></script>
+  </body>
+</html>
