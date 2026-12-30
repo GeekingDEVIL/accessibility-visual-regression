@@ -32,13 +32,13 @@ is served by a 50-line static server, so the whole suite runs offline in about 1
 
 ## At a glance
 
-| | |
-| --- | --- |
-| **What** | axe-core scans, keyboard and focus walks, ARIA and reflow checks, and pixel baselines for a merchant dashboard |
-| **Key numbers** | 77 tests (37 accessibility, 40 visual) across 4 Playwright projects, 4 pages plus 4 planted-defect twins, maxDiffPixels 40 |
-| **Stack** | Playwright 1.63 · axe-core 4.14 · TypeScript strict · WCAG 2.1 AA + 2.2 AA · GitHub Actions |
+|                    |                                                                                                                                            |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| **What**           | axe-core scans, keyboard and focus walks, ARIA and reflow checks, and pixel baselines for a merchant dashboard                             |
+| **Key numbers**    | 77 tests (37 accessibility, 40 visual) across 4 Playwright projects, 4 pages plus 4 planted-defect twins, maxDiffPixels 40                 |
+| **Stack**          | Playwright 1.63 · axe-core 4.14 · TypeScript strict · WCAG 2.1 AA + 2.2 AA · GitHub Actions                                                |
 | **What it proves** | Baselines captured in the CI container so they are reproducible, planted defects that prove the checks can fail, a summary report per page |
-| **Run it** | `npm ci && npm test`, baselines with `npm run test:update` |
+| **Run it**         | `npm ci && npm test`, baselines with `npm run test:update`                                                                                 |
 
 ## Contents
 
@@ -151,6 +151,14 @@ The report lists each page, its violations with axe's fix hints and selectors, a
 report with every screenshot and diff. CI writes the per-project counts and the per-page axe table to the
 job summary.
 
+### macOS and Windows
+
+The accessibility project runs anywhere Node and Chromium do: `make a11y` on macOS or `npm run test:a11y` in
+PowerShell. The four visual projects compare against baselines rendered in the CI Linux image, and Chromium
+rasterises text differently on macOS and Windows, so run those through Docker Desktop with `make docker-test`
+(or `docker build -t accessibility-visual-regression . && docker run --rm accessibility-visual-regression`),
+exactly as CI does. The Makefile assumes a Unix shell; on Windows, use WSL2 or the npm scripts directly.
+
 ## What the suite caught while being written
 
 - **Hidden errors were being read out.** The error paragraphs were referenced by `aria-describedby` even
@@ -217,4 +225,4 @@ portfolio is how I work: every suite targets a real system, finds real defects, 
 
 ## License
 
-MIT.
+[MIT](LICENSE). Use it, fork it, point it at your own site; attribution is appreciated but not required.
