@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessibility scan summary</title>
+<style>
+  :root { color-scheme: light dark; --border: #d0d7de; --muted: #57606a; }
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 72rem; margin: 2rem auto; padding: 0 1rem; }
+  table { border-collapse: collapse; width: 100%; } th, td { text-align: left; padding: .5rem .75rem; border-bottom: 1px solid var(--border); }
+  .num { text-align: right; font-variant-numeric: tabular-nums; }
+  .impact { display: inline-block; padding: 0 .5rem; border-radius: 999px; font-size: .875rem; border: 1px solid currentColor; }
+  .impact.critical { color: #b91c1c; } .impact.serious { color: #c2410c; } .impact.moderate { color: #a16207; } .impact.minor, .impact.none { color: var(--muted); }
+  .violations > li { margin: 1rem 0; } pre { white-space: pre-wrap; font-size: .8125rem; background: rgb(127 127 127 / .12); padding: .5rem; border-radius: 4px; }
+  small, .muted { color: var(--muted); } section { margin-top: 2.5rem; } a:focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
+</style>
+</head>
+<body>
+<h1>Accessibility scan summary</h1>
+<p>axe-core 4.14.1 · tags wcag2a, wcag2aa, wcag21a, wcag21aa, wcag22aa, best-practice · generated 2026-12-30 15:26 UTC</p>
+<p><a href="playwright/index.html">Playwright report</a> (keyboard, semantics, motion, reflow and visual regression results, with screenshots and diffs)</p>
+<table>
+  <caption>Pages scanned</caption>
+  <thead><tr><th scope="col">Page</th><th scope="col">Expectation</th><th scope="col" class="num">Violations</th><th scope="col" class="num">Passes</th><th scope="col" class="num">Needs review</th><th scope="col">Worst impact</th><th scope="col">Result</th></tr></thead>
+  <tbody><tr>
+      <th scope="row"><a href="#broken-dashboard">broken-dashboard</a></th>
+      <td>planted defects</td>
+      <td class="num">7</td>
+      <td class="num">34</td>
+      <td class="num">0</td>
+      <td><span class="impact critical">critical</span></td>
+      <td>✔ detected</td>
+    </tr>
+<tr>
+      <th scope="row"><a href="#broken-payouts">broken-payouts</a></th>
+      <td>planted defects</td>
+      <td class="num">1</td>
+      <td class="num">42</td>
+      <td class="num">0</td>
+      <td><span class="impact serious">serious</span></td>
+      <td>✔ detected</td>
+    </tr>
+<tr>
+      <th scope="row"><a href="#broken-settings">broken-settings</a></th>
+      <td>planted defects</td>
+      <td class="num">3</td>
+      <td class="num">36</td>
+      <td class="num">2</td>
+      <td><span class="impact critical">critical</span></td>
+      <td>✔ detected</td>
+    </tr>
+<tr>
+      <th scope="row"><a href="#broken-sign-in">broken-sign-in</a></th>
+      <td>planted defects</td>
+      <td class="num">7</td>
+      <td class="num">24</td>
+      <td class="num">0</td>
+      <td><span class="impact critical">critical</span></td>
+      <td>✔ detected</td>
+    </tr>
+<tr>
+      <th scope="row"><a href="#dashboard">dashboard</a></th>
+      <td>must be clean</td>
+      <td class="num">0</td>
+      <td class="num">48</td>
+      <td class="num">1</td>
+      <td><span class="impact none">none</span></td>
+      <td>✔ pass</td>
+    </tr>
+<tr>
+      <th scope="row"><a href="#payouts">payouts</a></th>
+      <td>must be clean</td>
+      <td class="num">0</td>
+      <td class="num">41</td>
+      <td class="num">0</td>
+      <td><span class="impact none">none</span></td>
+      <td>✔ pass</td>
+    </tr>
+<tr>
+      <th scope="row"><a href="#settings">settings</a></th>
+      <td>must be clean</td>
+      <td class="num">0</td>
+      <td class="num">40</td>
+      <td class="num">0</td>
+      <td><span class="impact none">none</span></td>
+      <td>✔ pass</td>
+    </tr>
+<tr>
+      <th scope="row"><a href="#sign-in">sign-in</a></th>
+      <td>must be clean</td>
+      <td class="num">0</td>
+      <td class="num">40</td>
+      <td class="num">0</td>
+      <td><span class="impact none">none</span></td>
+      <td>✔ pass</td>
+    </tr></tbody>
+</table>
+<section id="broken-dashboard">
+  <h2>broken-dashboard <small>http://127.0.0.1:4173/broken/dashboard.html</small></h2>
+  <ul class="violations"><li>
+      <span class="impact critical">critical</span>
+      <strong><a href="https://dequeuniversity.com/rules/axe/4.14/button-name?application=playwright">button-name</a></strong>: Buttons must have discernible text
+      <small>wcag2a, wcag412</small>
+      <ol><li><code>#refresh</code><pre>&lt;button class=&quot;button secondary&quot; type=&quot;button&quot; aria-label=&quot;&quot; id=&quot;refresh&quot;&gt;
+        &lt;svg width=&quot;16&quot; height=&quot;16&quot; viewBox=&quot;0 0 16 16&quot;&gt;
+          &lt;path d=&quot;M8 2a6 6 0 1 0 6 6h-2a4 4 0 1 1-4-4V2z&quot; fill=&quot;currentColor&quot;&gt;&lt;/path&gt;
+        &lt;/svg&gt;
+      &lt;/button&gt;</pre></li></ol>
+    </li><li>
+      <span class="impact serious">serious</span>
+      <strong><a href="https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright">color-contrast</a></strong>: Elements must meet minimum color contrast ratio thresholds
+      <small>wcag2aa, wcag143</small>
+      <ol><li><code>.lede</code><pre>&lt;p class=&quot;lede&quot;&gt;Balances across your wallets, as of 22 December 2026, 09:00 UTC.&lt;/p&gt;</pre></li><li><code>.card:nth-child(1) &gt; .label</code><pre>&lt;div class=&quot;label&quot;&gt;USDT wallet&lt;/div&gt;</pre></li><li><code>.card:nth-child(2) &gt; .label</code><pre>&lt;div class=&quot;label&quot;&gt;BTC wallet&lt;/div&gt;</pre></li><li><code>.card:nth-child(3) &gt; .label</code><pre>&lt;div class=&quot;label&quot;&gt;EUR wallet&lt;/div&gt;</pre></li><li><code>tr:nth-child(2) &gt; td:nth-child(5) &gt; .view</code><pre>&lt;span class=&quot;view&quot; onclick=&quot;location.href = 'payouts.html#po_7f3a'&quot; style=&quot;color: var(--primary); cursor: pointer&quot;&gt;View&lt;/span&gt;</pre></li><li><code>.pending</code><pre>&lt;span class=&quot;status pending&quot;&gt;Processing&lt;/span&gt;</pre></li><li><code>tr:nth-child(3) &gt; td:nth-child(5) &gt; .view</code><pre>&lt;span class=&quot;view&quot; onclick=&quot;location.href = 'payouts.html#po_91bd'&quot; style=&quot;color: var(--primary); cursor: pointer&quot;&gt;View&lt;/span&gt;</pre></li><li><code>tr:nth-child(4) &gt; td:nth-child(5) &gt; .view</code><pre>&lt;span class=&quot;view&quot; onclick=&quot;location.href = 'payouts.html#po_c0de'&quot; style=&quot;color: var(--primary); cursor: pointer&quot;&gt;View&lt;/span&gt;</pre></li><li><code>footer</code><pre>&lt;footer class=&quot;site&quot;&gt;Ledgerly merchant dashboard · demo data only · &lt;a href=&quot;index.html&quot;&gt;Sign out&lt;/a&gt;&lt;/footer&gt;</pre></li></ol>
+    </li><li>
+      <span class="impact moderate">moderate</span>
+      <strong><a href="https://dequeuniversity.com/rules/axe/4.14/heading-order?application=playwright">heading-order</a></strong>: Heading levels should only increase by one
+      <small>best-practice</small>
+      <ol><li><code>h3:nth-child(4)</code><pre>&lt;h3&gt;Balances&lt;/h3&gt;</pre></li></ol>
+    </li><li>
+      <span class="impact serious">serious</span>
+      <strong><a href="https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=playwright">html-has-lang</a></strong>: &lt;html&gt; element must have a lang attribute
+      <small>wcag2a, wcag311</small>
+      <ol><li><code>html</code><pre>&lt;html&gt;</pre></li></ol>
+    </li><li>
+      <span class="impact moderate">moderate</span>
+      <strong><a href="https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=playwright">landmark-one-main</a></strong>: Document should have one main landmark
+      <small>best-practice</small>
+      <ol><li><code>html</code><pre>&lt;html&gt;</pre></li></ol>
+    </li><li>
+      <span class="impact moderate">moderate</span>
+      <strong><a href="https://dequeuniversity.com/rules/axe/4.14/region?application=playwright">region</a></strong>: All page content should be contained by landmarks
+      <small>best-practice</small>
+      <ol><li><code>h1</code><pre>&lt;h1&gt;Dashboard&lt;/h1&gt;</pre></li><li><code>.lede</code><pre>&lt;p class=&quot;lede&quot;&gt;Balances across your wallets, as of 22 December 2026, 09:00 UTC.&lt;/p&gt;</pre></li><li><code>#ticker</code><pre>&lt;div class=&quot;ticker&quot; id=&quot;ticker&quot;&gt;</pre></li><li><code>h3:nth-child(4)</code><pre>&lt;h3&gt;Balances&lt;/h3&gt;</pre></li><li><code>.cards</code><pre>&lt;div class=&quot;cards&quot;&gt;</pre></li><li><code>h3:nth-child(6)</code><pre>&lt;h3&gt;Payout volume, last 7 days&lt;/h3&gt;</pre></li><li><code>h3:nth-child(8)</code><pre>&lt;h3&gt;Recent payouts&lt;/h3&gt;</pre></li><li><code>table</code><pre>&lt;table&gt;</pre></li></ol>
+    </li><li>
+      <span class="impact serious">serious</span>
+      <strong><a href="https://dequeuniversity.com/rules/axe/4.14/svg-img-alt?application=playwright">svg-img-alt</a></strong>: &lt;svg&gt; elements with an img or image role must have alternative text
+      <small>wcag2a, wcag111</small>
+      <ol><li><code>.chart</code><pre>&lt;svg class=&quot;chart&quot; viewBox=&quot;0 0 640 200&quot; role=&quot;img&quot;&gt;</pre></li></ol>
+    </li></ul>
+  
+</section>
+<section id="broken-payouts">
+  <h2>broken-payouts <small>http://127.0.0.1:4173/broken/payouts.html</small></h2>
+  <ul class="violations"><li>
+      <span class="impact serious">serious</span>
+      <strong><a href="https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright">color-contrast</a></strong>: Elements must meet minimum color contrast ratio thresholds
+      <small>wcag2aa, wcag143</small>
+      <ol><li><code>.lede</code><pre>&lt;p class=&quot;lede&quot;&gt;Send funds from a wallet to an external address. Fee 0.5%.&lt;/p&gt;</pre></li><li><code>#amount-hint</code><pre>&lt;span class=&quot;hint&quot; id=&quot;amount-hint&quot;&gt;Net amount the recipient receives. Up to 8 decimals.&lt;/span&gt;</pre></li><li><code>button[type=&quot;submit&quot;]</code><pre>&lt;button class=&quot;button primary&quot; type=&quot;submit&quot;&gt;Review payout&lt;/button&gt;</pre></li><li><code>.secondary</code><pre>&lt;button class=&quot;button secondary&quot; type=&quot;reset&quot;&gt;Clear&lt;/button&gt;</pre></li><li><code>footer</code><pre>&lt;footer class=&quot;site&quot;&gt;Ledgerly merchant dashboard · demo data only · &lt;a href=&quot;index.html&quot;&gt;Sign out&lt;/a&gt;&lt;/footer&gt;</pre></li></ol>
+    </li></ul>
+  
+</section>
+<section id="broken-settings">
+  <h2>broken-settings <small>http://127.0.0.1:4173/broken/settings.html</small></h2>
+  <ul class="violations"><li>
+      <span class="impact critical">critical</span>
+      <strong><a href="https://dequeuniversity.com/rules/axe/4.14/aria-required-attr?application=playwright">aria-required-attr</a></strong>: Required ARIA attributes must be provided
+      <small>wcag2a, wcag412</small>
+      <ol><li><code>div[aria-labelledby=&quot;notifications-title&quot;] &gt; .switch[data-on=&quot;true&quot;][role=&quot;switch&quot;]</code><pre>&lt;div class=&quot;switch&quot; role=&quot;switch&quot; data-on=&quot;true&quot; onclick=&quot;
+            this.dataset.on = this.dataset.on !== 'true';
+            this.textContent = this.dataset.on === 'true' ? 'On' : 'Off';
+          &quot;&gt;
+          On
+        &lt;/div&gt;</pre></li><li><code>div[data-on=&quot;false&quot;]</code><pre>&lt;div class=&quot;switch&quot; role=&quot;switch&quot; data-on=&quot;false&quot; onclick=&quot;
+            this.dataset.on = this.dataset.on !== 'true';
+            this.textContent = this.dataset.on === 'true' ? 'On' : 'Off';
+          &quot;&gt;
+          Off
+        &lt;/div&gt;</pre></li><li><code>.toggle-row:nth-child(6) &gt; .switch[data-on=&quot;true&quot;][role=&quot;switch&quot;]</code><pre>&lt;div class=&quot;switch&quot; role=&quot;switch&quot; data-on=&quot;true&quot; tabindex=&quot;2&quot; onclick=&quot;
+            this.dataset.on = this.dataset.on !== 'true';
+            this.textContent = this.dataset.on === 'true' ? 'On' : 'Off';
+          &quot;&gt;
+          On
+        &lt;/div&gt;</pre></li></ol>
+    </li><li>
+      <span class="impact serious">serious</span>
+      <strong><a href="https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright">color-contrast</a></strong>: Elements must meet minimum color contrast ratio thresholds
+      <small>wcag2aa, wcag143</small>
+      <ol><li><code>.lede</code><pre>&lt;p class=&quot;lede&quot;&gt;Notifications and security for your merchant account.&lt;/p&gt;</pre></li><li><code>#open-rotate</code><pre>&lt;button class=&quot;button primary&quot; type=&quot;button&quot; id=&quot;open-rotate&quot; tabindex=&quot;1&quot; onclick=&quot;document.getElementById('rotate-dialog').hidden = false&quot;&gt;
+          Rotate API key
+        &lt;/button&gt;</pre></li><li><code>footer</code><pre>&lt;footer class=&quot;site&quot;&gt;Ledgerly merchant dashboard · demo data only · &lt;a href=&quot;index.html&quot;&gt;Sign out&lt;/a&gt;&lt;/footer&gt;</pre></li></ol>
+    </li><li>
+      <span class="impact serious">serious</span>
+      <strong><a href="https://dequeuniversity.com/rules/axe/4.14/tabindex?application=playwright">tabindex</a></strong>: Elements should not have tabindex greater than zero
+      <small>best-practice</small>
+      <ol><li><code>.toggle-row:nth-child(6) &gt; .switch[data-on=&quot;true&quot;][role=&quot;switch&quot;]</code><pre>&lt;div class=&quot;switch&quot; role=&quot;switch&quot; data-on=&quot;true&quot; tabindex=&quot;2&quot; onclick=&quot;
+            this.dataset.on = this.dataset.on !== 'true';
+            this.textContent = this.dataset.on === 'true' ? 'On' : 'Off';
+          &quot;&gt;
+          On
+        &lt;/div&gt;</pre></li><li><code>#open-rotate</code><pre>&lt;button class=&quot;button primary&quot; type=&quot;button&quot; id=&quot;open-rotate&quot; tabindex=&quot;1&quot; onclick=&quot;document.getElementById('rotate-dialog').hidden = false&quot;&gt;
+          Rotate API key
+        &lt;/button&gt;</pre></li></ol>
+    </li></ul>
+  <p class="muted">Needs review: aria-prohibited-attr (1), aria-valid-attr-value (1)</p>
+</section>
+<section id="broken-sign-in">
+  <h2>broken-sign-in <small>http://127.0.0.1:4173/broken/index.html</small></h2>
+  <ul class="violations"><li>
+      <span class="impact serious">serious</span>
+      <strong><a href="https://dequeuniversity.com/rules/axe/4.14/autocomplete-valid?application=playwright">autocomplete-valid</a></strong>: autocomplete attribute must be used correctly
+      <small>wcag21aa, wcag135</small>
+      <ol><li><code>#email</code><pre>&lt;input id=&quot;email&quot; name=&quot;email&quot; type=&quot;email&quot; placeholder=&quot;Email address&quot; autocomplete=&quot;mail&quot;&gt;</pre></li></ol>
+    </li><li>
+      <span class="impact serious">serious</span>
+      <strong><a href="https://dequeuniversity.com/rules/axe/4.14/color-contrast?application=playwright">color-contrast</a></strong>: Elements must meet minimum color contrast ratio thresholds
+      <small>wcag2aa, wcag143</small>
+      <ol><li><code>p</code><pre>&lt;p class=&quot;lede&quot;&gt;Use your merchant account to see balances and payouts.&lt;/p&gt;</pre></li><li><code>button[type=&quot;submit&quot;]</code><pre>&lt;button class=&quot;button primary&quot; type=&quot;submit&quot;&gt;Sign in&lt;/button&gt;</pre></li><li><code>.secondary.button[href$=&quot;dashboard.html&quot;]</code><pre>&lt;a class=&quot;button secondary&quot; href=&quot;dashboard.html&quot;&gt;Continue as demo merchant&lt;/a&gt;</pre></li><li><code>footer</code><pre>&lt;footer class=&quot;site&quot;&gt;Ledgerly merchant dashboard · demo data only · &lt;a href=&quot;index.html&quot;&gt;Sign out&lt;/a&gt;&lt;/footer&gt;</pre></li></ol>
+    </li><li>
+      <span class="impact serious">serious</span>
+      <strong><a href="https://dequeuniversity.com/rules/axe/4.14/html-has-lang?application=playwright">html-has-lang</a></strong>: &lt;html&gt; element must have a lang attribute
+      <small>wcag2a, wcag311</small>
+      <ol><li><code>html</code><pre>&lt;html&gt;</pre></li></ol>
+    </li><li>
+      <span class="impact critical">critical</span>
+      <strong><a href="https://dequeuniversity.com/rules/axe/4.14/label?application=playwright">label</a></strong>: Form elements must have labels
+      <small>wcag2a, wcag412</small>
+      <ol><li><code>#password</code><pre>&lt;input id=&quot;password&quot; name=&quot;password&quot; type=&quot;password&quot; class=&quot;error-color-only&quot;&gt;</pre></li></ol>
+    </li><li>
+      <span class="impact moderate">moderate</span>
+      <strong><a href="https://dequeuniversity.com/rules/axe/4.14/landmark-one-main?application=playwright">landmark-one-main</a></strong>: Document should have one main landmark
+      <small>best-practice</small>
+      <ol><li><code>html</code><pre>&lt;html&gt;</pre></li></ol>
+    </li><li>
+      <span class="impact moderate">moderate</span>
+      <strong><a href="https://dequeuniversity.com/rules/axe/4.14/meta-viewport?application=playwright">meta-viewport</a></strong>: Zooming and scaling must not be disabled
+      <small>wcag2aa, wcag144</small>
+      <ol><li><code>meta[name=&quot;viewport&quot;]</code><pre>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no&quot;&gt;</pre></li></ol>
+    </li><li>
+      <span class="impact moderate">moderate</span>
+      <strong><a href="https://dequeuniversity.com/rules/axe/4.14/region?application=playwright">region</a></strong>: All page content should be contained by landmarks
+      <small>best-practice</small>
+      <ol><li><code>h1</code><pre>&lt;h1&gt;Sign in&lt;/h1&gt;</pre></li><li><code>p</code><pre>&lt;p class=&quot;lede&quot;&gt;Use your merchant account to see balances and payouts.&lt;/p&gt;</pre></li><li><code>.field:nth-child(1)</code><pre>&lt;div class=&quot;field&quot;&gt;
+          &lt;input id=&quot;email&quot; name=&quot;email&quot; type=&quot;email&quot; placeholder=&quot;Email address&quot; autocomplete=&quot;mail&quot;&gt;
+        &lt;/div&gt;</pre></li><li><code>.field:nth-child(2)</code><pre>&lt;div class=&quot;field&quot;&gt;
+          &lt;input id=&quot;password&quot; name=&quot;password&quot; type=&quot;password&quot; class=&quot;error-color-only&quot;&gt;
+        &lt;/div&gt;</pre></li><li><code>.secondary.button[href$=&quot;dashboard.html&quot;]</code><pre>&lt;a class=&quot;button secondary&quot; href=&quot;dashboard.html&quot;&gt;Continue as demo merchant&lt;/a&gt;</pre></li></ol>
+    </li></ul>
+  
+</section>
+<section id="dashboard">
+  <h2>dashboard <small>http://127.0.0.1:4173/dashboard.html</small></h2>
+  <p>No violations.</p>
+  <p class="muted">Needs review: color-contrast (7)</p>
+</section>
+<section id="payouts">
+  <h2>payouts <small>http://127.0.0.1:4173/payouts.html</small></h2>
+  <p>No violations.</p>
+  
+</section>
+<section id="settings">
+  <h2>settings <small>http://127.0.0.1:4173/settings.html</small></h2>
+  <p>No violations.</p>
+  
+</section>
+<section id="sign-in">
+  <h2>sign-in <small>http://127.0.0.1:4173/index.html</small></h2>
+  <p>No violations.</p>
+  
+</section>
+</body>
+</html>
